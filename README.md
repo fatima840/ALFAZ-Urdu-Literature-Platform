@@ -1,59 +1,76 @@
 # ALFAZ (الفاظ) — Urdu Literature Learning Prototype
 
-ALFAZ is a web-based Urdu literature learning prototype. The supplied implementation uses a small Python standard-library HTTP server to serve the website from `index.html`.
+ALFAZ is a web-based Urdu literature learning prototype designed to promote Urdu literature among Gen Z and Alpha audiences. It provides an interactive platform for exploring Urdu poetry, poets, and literature through multiple language modes.
 
-## Tech stack
-- Python 3 (standard library: `http.server`)
-- HTML
-- CSS
-- JavaScript
-- Browser `localStorage` for saved interface state
+The application uses a lightweight Python HTTP server to serve the website from `index.html`.
 
-## Features documented for this prototype
-- Welcome page and website navigation
-- English, Roman Urdu, and Urdu language modes
-- Language preference saved in browser storage
-- Poetry and poet-related learning sections
+## Tech Stack
+
+- **Python 3** — Standard library (`http.server`)
+- **HTML5**
+- **CSS3**
+- **JavaScript**
+- **Browser LocalStorage** — Saving interface preferences and user state
+
+## Features
+
+- Welcome page and interactive website navigation
+- Three language modes: English, Roman Urdu, and Urdu
+- Language preference saved in browser LocalStorage
+- Urdu poetry and poet-related learning sections
 - AI Ustaad interface
 - Community interface
-- Poet-following state saved in browser storage
-- Dark-mode styling
-
-These feature descriptions follow the supplied project documentation and code. Keep them aligned with the actual version you publish.
+- Poet-following functionality
+- Dark mode styling
+- Responsive web interface
 
 ## Requirements
+
 - Python 3.8 or newer
 - A modern web browser
 - Internet connection for Google Fonts
 
 No third-party Python packages are required.
 
-## Run locally
+## Run Locally
 
 1. Clone or download this repository.
-2. Open the folder in VS Code or a terminal.
-3. Run:
+2. Open the project folder in VS Code or a terminal.
+3. Run the following command:
 
-   ```bash
-   python app.py
-   ```
+```bash
+python app.py
+```
 
-   On macOS/Linux, use `python3 app.py` if needed.
+On macOS/Linux, use:
 
-4. Open http://localhost:8000 in your browser.
-5. Stop the server with `Ctrl+C` in the terminal.
+```bash
+python3 app.py
+```
 
-If port 8000 is busy, run:
+4. Open your browser and visit:
+
+```text
+http://localhost:8000
+```
+
+5. To stop the server, press `Ctrl + C` in the terminal.
+
+If port 8000 is already in use, run:
 
 ```bash
 python app.py 8080
 ```
 
-Then open http://localhost:8080.
+Then visit:
+
+```text
+http://localhost:8080
+```
 
 You can also open `index.html` directly in a browser for a static preview.
 
-## Repository structure
+## Repository Structure
 
 ```text
 ALFAZ-Urdu-Literature-Platform/
@@ -62,22 +79,52 @@ ALFAZ-Urdu-Literature-Platform/
 ├── README.md
 ├── .gitignore
 └── screenshots/
-    └── README.md
+    ├── .gitkeep
+    ├── welcome-page.png
+    ├── home-dashboard.png
+    ├── discover-page.png
+    ├── poets-page.png
+    ├── urdu-interface.png
+    ├── Roman-interface.png
+    └── dark-mode.png
 ```
 
 ## Screenshots
-Add genuine screenshots of the running application to `screenshots/`. Suggested captures:
-- Welcome page
-- Home page in English
-- Urdu language mode
-- Roman Urdu language mode
-- Dark mode
-- Poet or learning section
 
-Do not present mockups as screenshots of the working application.
+The following screenshots demonstrate the ALFAZ platform interface and its key features.
 
-## Project status
-Prototype / academic project.
+### 1. Welcome Page
+
+![Welcome Page](screenshots/welcome-page.png)
+
+### 2. Home Dashboard
+
+![Home Dashboard](screenshots/home-dashboard.png)
+
+### 3. Discover Page
+
+![Discover Page](screenshots/discover-page.png)
+
+### 4. Poets Page
+
+![Poets Page](screenshots/poets-page.png)
+
+### 5. Urdu Interface
+
+![Urdu Interface](screenshots/urdu-interface.png)
+
+### 6. Roman Urdu Interface
+
+![Roman Urdu Interface](screenshots/Roman-interface.png)
+
+### 7. Dark Mode
+
+![Dark Mode](screenshots/dark-mode.png)
+
+## Project Status
+
+**Prototype / Academic Project**
 
 ## Author
-Fatima Khan
+
+**Fatima Khan**
