@@ -1,0 +1,514 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ALFAZ</title><meta name="color-scheme" content="light dark"><meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><script>try{var d=localStorage.getItem("d");if(d==="1")document.documentElement.classList.add("dark")}catch(e){}</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&family=Inter:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--p:#6B1F3A;--bg:#FBF7EF;--card:#fff;--tx:#2a1a20;--mut:#7a6a70;--g:#C2A24D;--r:#E8C4CC;--ln:#eadfd2;--pt:#6B1F3A;--c2:#fff;--inp:#fff}
+html.dark{--bg:#151116;--card:#211820;--c2:#2b2029;--inp:#181218;--tx:#F5EFE7;--mut:#C8BDC5;--ln:rgba(201,164,76,.2);--p:#7A2850;--pt:#EBB9CF;--g:#C9A44C;--r:#3b2234}
+*{box-sizing:border-box}body{margin:0;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--bg);color:var(--tx);font-family:Inter,sans-serif}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--ln);display:flex;align-items:center;gap:6px;padding:10px 20px;flex-wrap:wrap}
+.logo{font-family:'Playfair Display';font-size:20px;color:var(--pt);margin-inline-end:auto;cursor:pointer}
+nav a{padding:8px 13px;border-radius:20px;color:var(--mut);cursor:pointer;font-weight:600;font-size:14px}
+nav a.on{background:var(--p);color:#fff}
+.seg{display:flex;border:1px solid var(--ln);border-radius:20px;overflow:hidden}
+.seg button{border:0;background:none;color:var(--mut);padding:7px 11px;cursor:pointer;font-size:13px}
+.seg button.on{background:var(--g);color:#2a1a20;font-weight:700}
+main{max-width:1000px;margin:auto;padding:24px 18px 80px}
+h1,h2{font-family:'Playfair Display'}h2{margin:28px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:18px}
+.hero{background:linear-gradient(135deg,var(--p),#3d1024,#7a2a55);background-size:200% 200%;animation:sh 8s ease infinite;color:#fff;border-radius:24px;padding:28px}
+.hero .ur{font-size:30px;line-height:2.1;margin:6px 0}
+.ur{font-family:'Noto Nastaliq Urdu',serif;direction:rtl}.ro{font-style:italic}
+.btn{background:var(--p);color:#fff;border:0;border-radius:22px;padding:10px 18px;font-weight:600;cursor:pointer;margin-block:4px;margin-inline-end:8px}
+.btn.alt{background:transparent;color:inherit;border:1px solid currentColor}
+.tag{display:inline-block;background:var(--r);color:var(--pt);border-radius:12px;padding:3px 10px;font-size:12px;margin:2px}
+.stat{display:flex;gap:14px;flex-wrap:wrap}.stat div{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:10px 16px}
+.opt{display:block;width:100%;text-align:start;margin:6px 0;padding:12px;border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:12px;cursor:pointer}
+.opt.ok{background:#cfe9d6;color:#123}.opt.no{background:#f4cccc;color:#321}
+.bubble{padding:10px 14px;border-radius:16px;margin:6px 0;max-width:85%}.me{background:var(--p);color:#fff;margin-inline-start:auto}.bot{background:var(--card);border:1px solid var(--ln)}
+.hide{display:none}#toast{width:max-content;max-width:90vw;text-align:center;pointer-events:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--p);color:#fff;padding:10px 18px;border-radius:20px;opacity:0;transition:.3s}
+body.rtl main{direction:rtl}
+@keyframes sh{50%{background-position:100% 50%}}@keyframes up{from{opacity:0;transform:translateY(14px)}}
+main.enter>*{animation:up .4s both}.card{transition:.2s}.card:hover{transform:translateY(-2px);box-shadow:0 8px 22px #0002}
+.row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.row>*{flex:0 0 auto;scroll-snap-align:start}
+.reel{width:230px;min-height:300px;border-radius:22px;color:#fff;padding:20px;display:flex;flex-direction:column;justify-content:space-between}
+.ic{background:#ffffff30;border:0;color:#fff;border-radius:50%;width:38px;height:38px;margin-right:6px;cursor:pointer;font-size:15px}
+.pill{background:var(--card);border:1px solid var(--ln);border-radius:22px;padding:10px 16px;cursor:pointer;font-weight:600}
+.prog{height:10px;background:var(--ln);border-radius:6px;margin:4px 0}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--g),var(--p));border-radius:6px}
+.pop{position:fixed;font-size:26px;pointer-events:none;z-index:9;animation:fly 1.1s forwards}@keyframes fly{to{transform:translateY(-200px) rotate(40deg);opacity:0}}
+.story{width:210px;background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:16px}
+html{background:var(--bg);-webkit-text-size-adjust:100%}html.dark{color-scheme:dark}
+body{overflow-x:clip;line-height:1.55}main{overflow-wrap:anywhere}
+html[lang=ur] body,html[lang=ur] h1,html[lang=ur] h2{font-family:'Noto Nastaliq Urdu',Inter,serif}html[lang=ur] body{line-height:2.1}
+:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.btn,.opt,.pill,.seg button,nav a{min-height:40px;transition:background .2s,filter .2s,transform .1s}
+.btn:hover,.pill:hover,.opt:hover{filter:brightness(1.08)}.btn:active{transform:scale(.97)}
+.btn.rec{background:#c0392b;color:#fff;border-color:#c0392b;animation:pl 1.2s infinite}@keyframes pl{50%{opacity:.65}}
+input.opt,textarea.opt,select.opt{font:inherit;color:var(--tx)}textarea.opt{min-height:96px;resize:vertical}
+select.opt{width:auto;display:inline-block;margin:4px}.card{box-shadow:0 1px 3px #0001}audio{max-width:100%;margin-top:8px}.out{margin-top:10px}
+@media(max-width:640px){nav{padding:8px 10px;gap:4px}.logo{width:100%;font-size:18px}nav a{padding:6px 10px;font-size:13px}main{padding:16px 12px 70px}.hero{padding:20px}.hero .ur{font-size:24px}.card{padding:14px}.reel{width:200px}.story{width:180px}h1{font-size:26px}h2{font-size:21px}.btn{padding:9px 14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ===== v6 additions ===== */
+nav a:hover:not(.on){color:var(--tx)}
+.seg button[lang=ur]{font-family:'Noto Nastaliq Urdu',serif;line-height:1.7}
+.btn.fo{background:transparent;color:var(--pt);border:1px solid var(--g)}
+/* ---- profile ---- */
+.pf{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.pf h1{margin:0}
+.av{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-size:30px;line-height:1;background:linear-gradient(135deg,var(--p),#3d1024);color:#fff;border:2px solid var(--g);flex:none;font-family:'Noto Nastaliq Urdu','Playfair Display',serif}
+.ps{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:20px}
+.ps>div{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:12px 16px}
+.ps b{display:block;font-size:24px;font-family:'Playfair Display',serif;line-height:1.5}.ps small{color:var(--mut)}
+.card.fl{display:flex;align-items:center;gap:14px}.fl .ic2{width:46px;height:46px;border-radius:50%;background:var(--r);display:grid;place-items:center;font-size:22px;flex:none}.fl .nm{flex:1;min-width:0}
+.card.fl:hover{transform:none}
+/* ---- dark theme (v6): deep charcoal, burgundy surfaces, muted gold ---- */
+html.dark{color-scheme:dark;scrollbar-color:#4a3547 #151116}
+html.dark body{background:radial-gradient(1100px 560px at 85% -8%,#2b1427 0%,transparent 62%),var(--bg);background-attachment:fixed}
+html.dark ::selection{background:var(--g);color:#211820}
+html.dark nav{background:rgba(26,19,25,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln);box-shadow:0 6px 24px #0005}
+html.dark nav a:hover:not(.on){background:#ffffff0d}
+html.dark nav a.on{background:var(--p);color:#fff;box-shadow:inset 0 0 0 1px #C9A44C66}
+html.dark .logo{color:var(--g)}
+html.dark .seg{border-color:#C9A44C55;background:var(--inp)}html.dark .seg button.on{background:var(--g);color:#211820}
+html.dark .card,html.dark .ps>div,html.dark .stat div,html.dark .pill,html.dark .story{background:var(--card);border-color:var(--ln);box-shadow:inset 0 1px 0 #ffffff0a,0 6px 18px #0004}
+html.dark .card:hover{box-shadow:0 10px 28px #0007;border-color:#C9A44C55}
+html.dark .hero{background:linear-gradient(135deg,#5e2145,#2b1022 55%,#7A2850);background-size:200% 200%;box-shadow:inset 0 0 0 1px #C9A44C55,0 12px 32px #0006}
+html.dark .reel{box-shadow:inset 0 0 0 1px #C9A44C44}
+html.dark .btn{background:var(--p);color:#fff;box-shadow:inset 0 0 0 1px #C9A44C55}
+html.dark .btn.alt{background:transparent;color:var(--tx);border:1px solid #C9A44C88;box-shadow:none}
+html.dark .btn.alt:hover{background:#C9A44C1f}
+html.dark .btn.fo{background:transparent;color:var(--g);border:1px solid var(--g);box-shadow:none}
+html.dark .btn.rec{background:#c0392b;border-color:#c0392b;color:#fff}
+html.dark .tag{background:var(--r);color:var(--pt);box-shadow:inset 0 0 0 1px #C9A44C33}
+html.dark .opt{background:var(--inp);border-color:var(--ln);color:var(--tx)}html.dark .opt:hover{border-color:var(--g)}
+html.dark .opt.ok{background:#1f4a35;color:#d8f5e3;border-color:#2f7a55}html.dark .opt.no{background:#5a2330;color:#ffd9de;border-color:#8a3a4a}
+html.dark input.opt,html.dark textarea.opt,html.dark select.opt{background:var(--inp);border:1px solid #C9A44C55;color:var(--tx)}
+html.dark input.opt:focus,html.dark textarea.opt:focus,html.dark select.opt:focus{border-color:var(--g);outline:0;box-shadow:0 0 0 3px #C9A44C33}
+html.dark ::placeholder{color:#9d909a;opacity:1}
+html.dark select.opt option{background:#211820;color:#F5EFE7}
+html.dark .bot{background:var(--c2);border-color:var(--ln)}
+html.dark .me{background:var(--p);color:#fff;box-shadow:inset 0 0 0 1px #C9A44C44}
+html.dark .prog{background:#ffffff16}
+html.dark #toast{background:var(--c2);color:var(--tx);border:1px solid #C9A44C88;box-shadow:0 8px 24px #000a}
+html.dark .av{box-shadow:0 0 0 4px #C9A44C22}
+html.dark .fl .ic2{border:1px solid #C9A44C44}
+/* ---- welcome page ---- */
+.wl{--wt:#6B1F3A;--wo:#B8923A;--wg:#8A6A1F;--wx:#2a1a20;--wm:#6f5f66;--wsb:#6B1F3A;--wst:#fff;--wcb:#6B1F3A;--wct:#fff;--wsh:0 10px 28px rgba(107,31,58,.28);
+ position:relative;min-height:100vh;min-height:100svh;overflow:hidden;color:var(--wx);display:flex;flex-direction:column;
+ background:radial-gradient(900px 520px at 50% 0%,#fffdf8,transparent 70%),linear-gradient(#FBF7EF,#F1E6D1)}
+html.dark .wl{--wt:#F3E6D3;--wo:#C9A44C;--wg:#C9A44C;--wx:#F5EFE7;--wm:#C8BDC5;--wsb:#C9A44C;--wst:#211820;--wcb:#7A2850;--wct:#fff;--wsh:0 10px 34px rgba(122,40,80,.5);
+ background:radial-gradient(820px 540px at 50% 4%,#3d1832 0%,transparent 70%),linear-gradient(#1b131a,#120d12)}
+.wl::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cpath d='M36 6 42 22 58 14 50 30 66 36 50 42 58 58 42 50 36 66 30 50 14 58 22 42 6 36 22 30 14 14 30 22Z' fill='none' stroke='%23B8923A' stroke-width='1' opacity='.45'/%3E%3C/svg%3E");
+ -webkit-mask-image:radial-gradient(ellipse 55% 45% at 50% 36%,transparent 35%,#000 100%);mask-image:radial-gradient(ellipse 55% 45% at 50% 36%,transparent 35%,#000 100%)}
+html.dark .wl::before{opacity:.3}
+.wl>*{position:relative}
+.wl.hide{display:none}
+.wl-top{display:flex;justify-content:flex-end;padding:16px 22px}
+.wl-dk{width:42px;height:42px;border-radius:50%;border:1px solid var(--wo);background:transparent;color:var(--wg);cursor:pointer;display:grid;place-items:center;padding:0}
+.wl-dk svg{width:20px;height:20px}
+.wl-main{flex:1;display:flex;flex-direction:column;align-items:center;padding:0 20px 28px}
+.wl-frame{position:relative;width:min(470px,100%);padding:84px 34px 30px;text-align:center}
+.wl-arch{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.wl-arch path{fill:none;stroke:var(--wo);vector-effect:non-scaling-stroke}
+.wl-frame>*:not(.wl-arch){position:relative}
+.wl .wl-ur{font-family:'Noto Nastaliq Urdu',serif;direction:rtl;font-weight:400;font-size:clamp(64px,16vw,108px);line-height:1.75;margin:0;color:var(--wt)}
+html.dark .wl .wl-ur{text-shadow:0 0 38px rgba(201,164,76,.28)}
+.wl-en{font-family:'Playfair Display',serif;font-weight:600;font-size:22px;letter-spacing:.3em;padding-inline-start:.3em;color:var(--wg);margin-top:-6px}
+.wl-what{font-size:14.5px;color:var(--wm);margin:12px auto 0;max-width:30em;line-height:1.6}
+html[lang=ur] .wl-what{line-height:2.1}
+.wl-orn{display:flex;align-items:center;justify-content:center;gap:10px;margin:20px auto;color:var(--wo)}
+.wl-orn i{height:1px;width:64px;background:linear-gradient(90deg,transparent,currentColor)}.wl-orn i:last-child{transform:scaleX(-1)}
+.wl-orn b{width:8px;height:8px;transform:rotate(45deg);border:1px solid currentColor}
+.wl-tag{font-family:'Playfair Display',serif;font-style:italic;font-weight:500;font-size:clamp(19px,4.6vw,24px);line-height:1.5;margin:0 auto;max-width:22em;color:var(--wx)}
+html[lang=ur] .wl-tag{font-family:'Noto Nastaliq Urdu',serif;font-style:normal;line-height:2.2;font-size:clamp(17px,4.2vw,21px)}
+.wl-act{display:flex;flex-direction:column;align-items:center;gap:22px;margin-top:30px}
+.wl .seg{border-color:var(--wo);background:transparent;flex-wrap:wrap;justify-content:center}
+.wl .seg button{padding:9px 18px;font-size:15px;color:var(--wm);min-height:42px}
+.wl .seg button.on{background:var(--wsb);color:var(--wst)}
+.wl-cta{display:inline-flex;align-items:center;justify-content:center;gap:12px;font:600 18px Inter,sans-serif;padding:16px 38px;border-radius:40px;border:1px solid var(--wo);background:var(--wcb);color:var(--wct);cursor:pointer;box-shadow:var(--wsh);transition:transform .2s,box-shadow .2s}
+html[lang=ur] .wl-cta{font-family:'Noto Nastaliq Urdu',serif;line-height:1.9;padding:10px 40px}
+.wl-cta:hover{transform:translateY(-2px);box-shadow:0 0 0 4px rgba(201,164,76,.28),var(--wsh)}
+.wl-cta svg{width:20px;height:20px;transition:transform .2s}
+.wl-cta:hover svg{transform:translateX(4px)}
+html[dir=rtl] .wl-cta svg{transform:scaleX(-1)}html[dir=rtl] .wl-cta:hover svg{transform:scaleX(-1) translateX(4px)}
+.wl-epi{margin:54px auto 0;max-width:640px;text-align:center}
+.wl-v{font-size:clamp(20px,4.5vw,28px);line-height:2.1;color:var(--wt)}.wl-v.ro{font-size:clamp(18px,4vw,23px);line-height:1.6}
+.wl-vt{color:var(--wm);font-size:15px;margin-top:4px}.wl-by{color:var(--wm);font-size:14px;margin-top:8px}
+.wl-feat{width:min(1000px,100%);margin:50px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:26px}
+.wl-f{border-top:1px solid var(--wo);padding-top:16px}
+.wl-f svg{width:26px;height:26px;color:var(--wg)}
+.wl-f h3{font-family:'Playfair Display',serif;font-size:18px;margin:10px 0 4px;color:var(--wt);font-weight:600}
+html[lang=ur] .wl-f h3{font-family:'Noto Nastaliq Urdu',serif;line-height:1.9}
+.wl-f p{margin:0;color:var(--wm);font-size:14px;line-height:1.55}html[lang=ur] .wl-f p{line-height:2}
+.wl-foot{margin-top:44px;text-align:center;color:var(--wm);font-size:12.5px}
+.wl.first .wl-arch{animation:wlarch 1.3s cubic-bezier(.2,.7,.2,1) both}
+.wl.first .wl-ur{animation:wlink 1.4s .5s ease-out both}
+.wl.first .wl-rest{animation:wlfade .9s 1.25s both}
+@keyframes wlarch{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+@keyframes wlink{from{opacity:0;filter:blur(12px);transform:scale(1.05)}to{opacity:1;filter:blur(0);transform:none}}
+@keyframes wlfade{from{opacity:0;transform:translateY(8px)}}
+@media(max-width:640px){.wl-frame{padding:70px 22px 22px}.wl-cta{width:100%;max-width:340px}.wl .seg button{padding:8px 13px;font-size:14px}.wl-top{padding:12px 14px}.wl-feat{grid-template-columns:1fr 1fr;gap:22px}.ps{grid-template-columns:1fr 1fr}.card.fl{flex-wrap:wrap}}
+
+</style></head><body>
+<div id="wl" class="wl hide"></div>
+<nav id="nav"></nav>
+<main id="m"></main><div id="toast"></div>
+<script>
+/* =====================================================================
+   GLOBAL LANGUAGE SYSTEM  (single source of truth)
+   ---------------------------------------------------------------------
+   L  = "en" | "roman" | "ur"      (saved in localStorage key "language")
+   t(key,vars)         -> text in the current global language
+   tt(key,lang,vars)   -> text in an explicitly passed language
+   pk([en,roman,ur])   -> picks the entry for the current language
+   Every string is [English, Roman Urdu, Urdu script]. No page keeps its own
+   language state, and nothing is translated after rendering: every page
+   builds its HTML from t()/pk().
+   ===================================================================== */
+const ls={g:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const LANGS=[['en','English'],['roman','Roman'],['ur','اردو']];
+function getCurrentLanguage(){let v=ls.g('language');if(v==='ro')v='roman';if(!v){const o=ls.g('l');v=o==='ro'?'roman':o}return['en','roman','ur'].includes(v)?v:'en'}
+let L=getCurrentLanguage();
+const li=l=>(l||L)=='en'?0:(l||L)=='roman'?1:2;
+const pk=(a,l)=>a[li(l)];
+const T={
+/* navigation */
+home:["Home","Ghar","ہوم"],discover:["Discover","Daryaft","دریافت"],learn:["Learn","Seekhein","سیکھیں"],poets:["Poets","Shayari","شاعری"],community:["Community","Community","کمیونٹی"],tutor:["AI Tutor","AI Ustaad","اردو استاد"],profile:["Profile","Profile","پروفائل"],
+darkmode:["Dark mode","Andhera mode","اندھیرا موڈ"],
+/* home */
+hi:["Assalam-o-Alaikum 👋","Assalam-o-Alaikum 👋","السلام علیکم 👋"],
+sub:["Ready to discover something beautiful in Urdu?","Urdu mein kuch khoobsurat dhoondne ke liye tayyar?","اردو میں کچھ خوبصورت دریافت کرنے کے لیے تیار؟"],
+daily:["Your Daily Dose of Urdu","Aaj ka Urdu","آج کی اردو"],
+explain:["Explain This","Samjhayein","سمجھائیں"],
+listen:["🎧 Listen","🎧 Suniye","🎧 سنیں"],slow:["🐢 Slow","🐢 Aahista","🐢 آہستہ"],
+record:["🎙 Record","🎙 Record karein","🎙 ریکارڈ کریں"],stoprec:["⏹ Stop recording","⏹ Recording rokein","⏹ ریکارڈنگ روکیں"],stop:["⏹ Stop","⏹ Rukein","⏹ روکیں"],
+save:["♡ Save","♡ Mehfooz karein","♡ محفوظ کریں"],saved:["Saved ♥","Mehfooz ♥","محفوظ ♥"],unsaved:["Removed from saved","Mehfooz se hata diya","محفوظ سے ہٹا دیا"],
+yourrec:["Your recording","Aapki recording","آپ کی ریکارڈنگ"],
+share:["Share card","Card banayein","کارڈ بنائیں"],
+wod:["Word of the Day","Aaj ka lafz","آج کا لفظ"],
+wodmean:["Love / affection","Pyaar / lagao","پیار / لگاؤ"],
+wodsent:["Mohabbat aik khoobsurat ehsaas hai. = Love is a beautiful feeling.","Mohabbat aik khoobsurat ehsaas hai.","محبت ایک خوبصورت احساس ہے۔"],
+foryou:["For You","Aap ke liye","آپ کے لیے"],
+streak:["Streak","Silsila","سلسلہ"],xp:["XP","XP","پوائنٹس"],days:["days","din","دن"],
+around:["Urdu Around You","Aap ke ird-gird Urdu","آپ کے آس پاس اردو"],
+ar1:["🎬 Film dialogues","🎬 Filmi dialogue","🎬 فلمی مکالمے"],ar2:["🎵 Coke Studio lyrics","🎵 Coke Studio ke bol","🎵 کوک اسٹوڈیو کے بول"],ar3:["🍲 Family phrases","🍲 Gharelu jumle","🍲 گھریلو جملے"],ar4:["🌙 Eid greetings","🌙 Eid ki mubarakbaadein","🌙 عید کی مبارکباد"],
+trend:["Trending now","Abhi trending","ابھی ٹرینڈنگ"],reels:["Swipe verses","Ashaar swipe karein","اشعار دیکھیں"],poll:["Quick poll","Jhatpat poll","فوری رائے"],weekly:["Weekly challenge","Haftawar muqabla","ہفتہ وار مقابلہ"],stories:["Short stories","Chhoti kahaniyan","مختصر کہانیاں"],known:["Words you already know","Wo alfaz jo aap jaante hain","وہ الفاظ جو آپ جانتے ہیں"],
+pollq:["How is your mood today?","Aaj aapka mood kaisa hai?","آج آپ کا مزاج کیسا ہے؟"],results:["Results","Nateejay","نتائج"],
+mood1:["🌧 Sad","🌧 Udaas","🌧 اداس"],mood2:["💕 Romantic","💕 Romani","💕 رومانی"],mood3:["✨ Hopeful","✨ Pur-umeed","✨ پر امید"],
+weekly_t:["Read 5 poems · 3/5 done","5 nazmein parhein · 3/5 mukammal","5 نظمیں پڑھیں · 3/5 مکمل"],
+reward:["Reward: Ghazal Fan badge + 100 XP","Inaam: Ghazal ka Deewana tamgha + 100 XP","انعام: غزل کا دیوانہ تمغہ + 100 پوائنٹس"],
+cont:["Continue","Jaari rakhein","جاری رکھیں"],read:["Read","Parhein","پڑھیں"],story_soon:["Sample story: coming soon","Namoona kahani: jald aa rahi hai","نمونہ کہانی: جلد آ رہی ہے"],
+min:["{n} min","{n} minat","{n} منٹ"],daily_l:["Everyday life","Rozmarra","روزمرہ"],culture:["Culture","Saqafat","ثقافت"],romance:["Romance","Ishq o mohabbat","رومانوی"],mystery:["Mystery","Pur-israar","پراسرار"],
+commq:["What does this poem mean to you?","Yeh nazm aap ke liye kya maayne rakhti hai?","یہ نظم آپ کے لیے کیا معنی رکھتی ہے؟"],
+join:["Join discussion","Bahes mein shaamil hon","گفتگو میں شامل ہوں"],
+comeback:["Come back tomorrow, don't break your {n}-day streak!","Kal wapis aayein, apna {n}-din ka silsila na tootne dein!","کل واپس آئیں، اپنا {n} دن کا سلسلہ ٹوٹنے نہ دیں!"],
+/* discover */
+tag_poetry:["Poetry","Shayari","شاعری"],tag_stories:["Stories","Kahaniyan","کہانیاں"],
+disc_h:["5 Urdu Poems You Need to Read","5 Urdu Nazmein Jo Aapko Zaroor Parhni Chahiye","5 اردو نظمیں جو آپ کو ضرور پڑھنی چاہئیں"],
+disc_w:["10 Urdu words you already know","Urdu ke 10 alfaz jo aap pehle se jaante hain","اردو کے 10 الفاظ جو آپ پہلے سے جانتے ہیں"],
+disc_list:["Dil · Zindagi · Dost · Khwab · Ishq · Shukriya · Intezaar · Chai · Sukoon · Yaad","Dil · Zindagi · Dost · Khwab · Ishq · Shukriya · Intezaar · Chai · Sukoon · Yaad","دل · زندگی · دوست · خواب · عشق · شکریہ · انتظار · چائے · سکون · یاد"],
+/* reader / learn */
+simple:["Simple meaning","Aasaan matlab","آسان مطلب"],emo:["Emotion","Jazba","جذبہ"],ctx:["Context","Pas-e-manzar","پس منظر"],words:["Difficult words","Mushkil alfaz","مشکل الفاظ"],
+practice:["Practice →","Mashq karein →","مشق کریں ←"],
+quiz:["Daily Challenge","Rozana ka muqabla","روزانہ مقابلہ"],quizq:["Match the word to its meaning","Lafz ko uske matlab se milayein","لفظ کو اس کے معنی سے ملائیں"],
+match:["Literature Match","Adabi Pasand","ادبی پسند"],whichmood:["Which mood do you enjoy?","Aapko kaisa mood pasand hai?","آپ کو کیسا موڈ پسند ہے؟"],
+m_rom:["Romantic","Romani","رومانی"],m_ref:["Reflective","Ghaur-o-fikr","غور و فکر"],m_ins:["Inspiring","Hausla afzaa","حوصلہ افزا"],
+youmaylove:["You may love:","Aapko pasand aa sakte hain:","آپ کو پسند آ سکتے ہیں:"],
+/* poets */
+follow:["Follow","Pairwi karein","پیروی کریں"],following:["Following {n}","{n} ki pairwi shuru ki","{n} کی پیروی شروع کی"],
+era_classical:["Classical","Klasiki","کلاسیکی"],era_modern:["Modern","Jadeed","جدید"],era_female:["Female voices","Khawateen ki awazein","خواتین کی آوازیں"],
+/* profile */
+badges:["Badges","Tamghay","تمغے"],savedh:["Saved","Mehfooz","محفوظ"],nothing:["Nothing yet.","Abhi kuch nahi.","ابھی کچھ نہیں۔"],
+b1:["🏆 Poetry Explorer","🏆 Shayari ka Musafir","🏆 شاعری کا مسافر"],b2:["📚 Literature Lover","📚 Adab ka Aashiq","📚 ادب کا عاشق"],b3:["🎧 Listening Pro","🎧 Sunne ka Mahir","🎧 سننے کا ماہر"],b4:["🌙 Ghazal Fan","🌙 Ghazal ka Deewana","🌙 غزل کا دیوانہ"],
+/* following / profile */
+folh:["Following","Pairwi mein","پیروی میں"],fbtn:["Following ✓","Pairwi mein ✓","پیروی میں ✓"],
+unfollowed:["Unfollowed {n}","{n} ki pairwi khatam ki","{n} کی پیروی ختم کر دی"],
+nofollow:["You are not following anyone yet. Visit Poets to follow someone.","Aap ne abhi kisi ki pairwi nahi ki. Shayari ke safhe par ja kar pairwi karein.","آپ نے ابھی کسی کی پیروی نہیں کی۔ شاعری کے صفحے پر جا کر پیروی کریں۔"],
+uname:["Urdu Learner","Urdu ka Talib-e-ilm","اردو کا طالب علم"],
+/* welcome page */
+w_what:["A home for learning and discovering Urdu literature","Urdu adab seekhne aur dariyaft karne ka ghar","اردو ادب سیکھنے اور دریافت کرنے کا گھر"],
+w_tag:["Discover the beauty of Urdu — one word, one poem, one story at a time.","Urdu ki khoobsurti dariyaft karein — ek lafz, ek nazm, ek kahani ke saath.","اردو کی خوبصورتی دریافت کریں — ایک لفظ، ایک نظم، ایک کہانی کے ساتھ۔"],
+w_start:["Get Started","Shuru karein","شروع کریں"],
+w_pick:["Choose your language","Apni zaban chunein","اپنی زبان منتخب کریں"],
+w_d1:["Ghazals and couplets from Ghalib, Mir and Iqbal.","Ghalib, Mir aur Iqbal ki ghazlein aur ashaar.","غالب، میر اور اقبال کی غزلیں اور اشعار۔"],
+w_d2:["Understand every verse, word by word.","Har sher ko lafz ba lafz samjhein.","ہر شعر کو لفظ بہ لفظ سمجھیں۔"],
+w_d3:["Ask about any word, verse or poet.","Kisi bhi lafz, sher ya shayar ke baare mein poochhein.","کسی بھی لفظ، شعر یا شاعر کے بارے میں پوچھیں۔"],
+w_d4:["Share what a poem means to you.","Batayein ke nazm aap ke liye kya maayne rakhti hai.","بتائیں کہ نظم آپ کے لیے کیا معنی رکھتی ہے۔"],
+w_d5:["Urdu in films, music and everyday life.","Filmon, mausiqi aur rozmarra zindagi mein Urdu.","فلموں، موسیقی اور روزمرہ زندگی میں اردو۔"],
+w_note:["Sample content from the public-domain classical canon.","Namoona mawad: public-domain klasiki zakhire se.","نمونہ مواد: پبلک ڈومین کلاسیکی ذخیرے سے۔"],
+/* community */
+writeop:["Write your opinion, press Enter...","Apni raye likhein, Enter dabayein...","اپنی رائے لکھیں، انٹر دبائیں..."],post:["Post","Bhejein","بھیجیں"],you:["You","Aap","آپ"],
+/* tutor */
+tutorh:["Ask your Urdu tutor","Ustaad se poochein","استاد سے پوچھیں"],
+greet:["Assalam-o-Alaikum! Ask me about a verse, a word, or a poet.","Assalam-o-Alaikum! Mujhse kisi sher, lafz ya shayar ke baare mein poochhein.","السلام علیکم! مجھ سے کسی شعر، لفظ یا شاعر کے بارے میں پوچھیں۔"],
+b_explain:["Explain","Samjhayein","سمجھائیں"],b_translate:["Translate","Tarjuma","ترجمہ"],b_teach:["Teach Me","Mujhe Sikhayein","مجھے سکھائیں"],b_quiz:["Quiz Me","Mera Imtihan Lein","میرا امتحان لیں"],b_correct:["Correct Me","Meri Ghalti Theek Karein","میری غلطی درست کریں"],
+tut_ph:["e.g. what does khwahish mean?","maslan: khwahish ka matlab?","مثلاً: خواہش کا مطلب؟"],
+fb:["Great question! In the full version the AI tutor answers this. For now try a word like khwahish, a poet like Ghalib, or the quick buttons above.","Achha sawal hai! Mukammal version mein AI ustaad iska jawab dega. Filhal koi lafz (jaise khwahish), koi shayar (jaise Ghalib) ya upar diye gaye buttons aazmaayein.","اچھا سوال ہے! مکمل ورژن میں اے آئی استاد اس کا جواب دے گا۔ فی الحال کوئی لفظ (جیسے خواہش)، کوئی شاعر (جیسے غالب) یا اوپر دیے گئے بٹن آزمائیں۔"],
+correct_msg:["Type a sentence in Roman Urdu and I'll gently correct it (full AI tutor coming next).","Roman Urdu mein ek jumla likhein, main narmi se uski islaah kar doonga (mukammal AI ustaad jald aa raha hai).","رومن اردو میں ایک جملہ لکھیں، میں نرمی سے اس کی اصلاح کر دوں گا (مکمل اے آئی استاد جلد آ رہا ہے)۔"],
+quiz_q:["What does “{w}” mean?","“{w}” ka kya matlab hai?","“{w}” کا کیا مطلب ہے؟"],quiz_a:["Answer: {m}","Jawab: {m}","جواب: {m}"],
+poet_a:["{n} ({e}): {b}","{n} ({e}): {b}","{n} ({e}): {b}"],
+/* translator */
+trh:["Translator","Tarjuma Karne Wala","مترجم"],from:["From","Se","سے"],to:["To","Mein","میں"],
+L_ur:["Urdu","Urdu","اردو"],L_ro:["Roman Urdu","Roman Urdu","رومن اردو"],L_en:["English","Angrezi","انگریزی"],
+trph:["Type or paste text to translate...","Tarjuma karne ke liye matan likhein ya paste karein...","ترجمہ کرنے کے لیے متن لکھیں یا پیسٹ کریں..."],
+swap:["Swap languages","Zabanein badlein","زبانیں بدلیں"],
+tr_empty:["Please enter some text.","Baraye meharbani kuch matan likhein.","براہِ کرم کچھ متن لکھیں۔"],tr_same:["Choose two different languages.","Do mukhtalif zabanein chunein.","دو مختلف زبانیں منتخب کریں۔"],
+tr_exact:["Matched a verse or phrase in the built-in library.","Built-in zakhire mein maujood sher ya jumle se mila.","بلٹ اِن ذخیرے میں موجود شعر یا جملے سے مطابقت ملی۔"],
+tr_words:["Word-by-word dictionary result; word order may differ. Words not found are shown in [brackets].","Lafz ba lafz lughat ka nateeja; alfaz ki tarteeb mukhtalif ho sakti hai. Jo alfaz na milen woh [brackets] mein dikhaye gaye hain.","لفظ بہ لفظ لغت کا نتیجہ؛ الفاظ کی ترتیب مختلف ہو سکتی ہے۔ جو الفاظ نہ ملیں وہ [بریکٹ] میں دکھائے گئے ہیں۔"],
+tr_online:["Online translation (MyMemory).","Online tarjuma (MyMemory).","آن لائن ترجمہ (MyMemory)۔"],tr_busy:["Translating online...","Online tarjuma ho raha hai...","آن لائن ترجمہ ہو رہا ہے..."],
+/* toasts / voice */
+t_rec_start:["Recording started. Tap again to stop.","Recording shuru ho gayi. Rokne ke liye dobara dabayein.","ریکارڈنگ شروع ہو گئی۔ روکنے کے لیے دوبارہ دبائیں۔"],
+t_rec_saved:["Recording saved. Press play to listen.","Recording mehfooz ho gayi. Sunne ke liye play dabayein.","ریکارڈنگ محفوظ ہو گئی۔ سننے کے لیے پلے دبائیں۔"],
+t_mic_denied:["Microphone permission was denied. Please allow it in your browser settings.","Microphone ki ijazat nahi mili. Baraye meharbani browser ki settings mein ijazat dein.","مائیکروفون کی اجازت نہیں ملی۔ براہِ کرم براؤزر کی سیٹنگز میں اجازت دیں۔"],
+t_mic_none:["No microphone was found on this device.","Is device par koi microphone nahi mila.","اس ڈیوائس پر کوئی مائیکروفون نہیں ملا۔"],
+t_rec_unsup:["Recording is not supported in this browser.","Is browser mein recording supported nahi hai.","اس براؤزر میں ریکارڈنگ دستیاب نہیں ہے۔"],
+t_speech_unsup:["Speech is not supported in this browser.","Is browser mein awaaz parhna supported nahi hai.","اس براؤزر میں آواز کے ذریعے پڑھنا دستیاب نہیں ہے۔"],
+t_novoice2:["No suitable Urdu voice is installed on this device or browser, so the poem cannot be read aloud here.","Is device ya browser mein koi munasib Urdu awaaz install nahi hai, is liye yahan nazm sunai nahi ja sakti.","اس ڈیوائس یا براؤزر میں کوئی مناسب اردو آواز نصب نہیں ہے، اس لیے یہاں نظم سنائی نہیں جا سکتی۔"],
+t_novoice:["No Urdu voice is installed, so the Roman text is being read instead.","Urdu awaaz install nahi hai, is liye Roman matan parha ja raha hai.","اردو آواز نصب نہیں ہے، اس لیے رومن متن پڑھا جا رہا ہے۔"],
+t_card:["Card saved: share it on Instagram / WhatsApp","Card mehfooz ho gaya: ise Instagram / WhatsApp par share karein","کارڈ محفوظ ہو گیا: اسے انسٹاگرام / واٹس ایپ پر شیئر کریں"]
+};
+function tt(k,l,v){const a=T[k];if(!a){try{console.warn('missing i18n key:',k)}catch(e){}return k}let r=pk(a,l);if(v)for(const n in v)r=r.split('{'+n+'}').join(v[n]);return r}
+const t=(k,v)=>tt(k,L,v);
+
+/* ---------- content data: every field is [English, Roman, Urdu] ---------- */
+const P=[
+{id:0,poet:["Mirza Ghalib","Mirza Ghalib","مرزا غالب"],ur:"ہزاروں خواہشیں ایسی کہ ہر خواہش پہ دم نکلے",ro:"Hazaaron khwahishen aisi ke har khwahish pe dam nikle",
+ tr:["Thousands of desires, each so intense it could take my breath away.","Hazaaron khwahishein, aur har ek itni shiddat bhari ke dam nikal jaaye.","ہزاروں خواہشیں، اور ہر ایک اتنی شدید کہ دم نکل جائے۔"],
+ simple:["The poet wants so many things, and each one matters so much, that wanting alone feels fatal.","Shayar ki bahut si khwahishein hain aur har ek itni ahem hai ke sirf chaahna hi jaan leva lagta hai.","شاعر کی بے شمار خواہشیں ہیں اور ہر ایک اتنی اہم ہے کہ صرف چاہنا ہی جان لیوا محسوس ہوتا ہے۔"],
+ emo:["Longing","Tarap","تڑپ"],
+ ctx:["Ghalib (1797–1869, Delhi) often wrote about desire that outruns what life can give. Sample content from the public-domain classical canon.","Ghalib (1797–1869, Dilli) aksar us khwahish ke baare mein likhte thay jo zindagi ki dastras se aage nikal jaati hai. Yeh public-domain klasiki zakhire se namoona mawad hai.","غالب (۱۷۹۷–۱۸۶۹، دہلی) اکثر اس خواہش کے بارے میں لکھتے تھے جو زندگی کی دسترس سے آگے نکل جاتی ہے۔ یہ پبلک ڈومین کلاسیکی ذخیرے سے نمونہ مواد ہے۔"],
+ w:[["خواہش","khwahish",["desire","arzoo / chaahat","آرزو / چاہت"]],["دم نکلنا","dam nikalna",["to lose one's breath / to die","saans ukhadna / jaan se jaana","سانس اکھڑنا / جان سے جانا"]]]},
+{id:1,poet:["Mir Taqi Mir","Mir Taqi Mir","میر تقی میر"],ur:"دیکھ تو دل کہ جاں سے اٹھتا ہے یہ دھواں سا کہاں سے اٹھتا ہے",ro:"Dekh to dil ke jaan se uthta hai, yeh dhuan sa kahan se uthta hai",
+ tr:["Look: does it rise from the heart or the soul? Where does this smoke come from?","Zara dekho, yeh dhuan dil se uth raha hai ya jaan se? Aakhir yeh kahan se uthta hai?","ذرا دیکھو، یہ دھواں دل سے اٹھ رہا ہے یا جان سے؟ آخر یہ کہاں سے اٹھتا ہے؟"],
+ simple:["The poet's heart is burning with grief, so much that smoke seems to rise from it.","Shayar ka dil gham se is qadar jal raha hai ke jaise us se dhuan uth raha ho.","شاعر کا دل غم سے اس قدر جل رہا ہے کہ گویا اس سے دھواں اٹھ رہا ہو۔"],
+ emo:["Sorrow","Gham","غم"],
+ ctx:["Mir (c.1723–1810) is called the 'god of poetry' (Khuda-e-Sukhan) for his soft, aching style.","Mir (takreeban 1723–1810) ko apne narm aur dard bhare andaz ki wajah se 'Khuda-e-Sukhan' yaani shayari ka khuda kaha jaata hai.","میر (تقریباً ۱۷۲۳–۱۸۱۰) کو اپنے نرم اور درد بھرے انداز کی وجہ سے 'خدائے سخن' یعنی شاعری کا خدا کہا جاتا ہے۔"],
+ w:[["دھواں","dhuan",["smoke","aag se uthta ghubaar","آگ سے اٹھتا غبار"]],["جاں","jaan",["soul / life","rooh / zindagi","روح / زندگی"]]]},
+{id:2,poet:["Allama Iqbal","Allama Iqbal","علامہ اقبال"],ur:"ستاروں سے آگے جہاں اور بھی ہیں ابھی عشق کے امتحاں اور بھی ہیں",ro:"Sitaron se aage jahan aur bhi hain, abhi ishq ke imtihan aur bhi hain",
+ tr:["Beyond the stars there are more worlds; more tests of love still await.","Sitaron se aage aur bhi jahan hain; ishq ke aur bhi imtihan abhi baaqi hain.","ستاروں سے آگے اور بھی جہان ہیں؛ عشق کے اور بھی امتحان ابھی باقی ہیں۔"],
+ simple:["Don't stop at what you've reached. There is always more to explore and prove.","Jahan pohnch gaye wahin na ruk jayein. Talash karne aur saabit karne ko hamesha kuch aur baaqi hota hai.","جہاں پہنچ گئے وہیں نہ رک جائیں۔ تلاش کرنے اور ثابت کرنے کو ہمیشہ کچھ اور باقی رہتا ہے۔"],
+ emo:["Hope","Umeed","امید"],
+ ctx:["Iqbal (1877–1938) wrote about self-discovery and ambition, which makes this verse a favourite for young people.","Iqbal (1877–1938) ne khud-shanasi aur buland hausley par likha, isi liye yeh sher naujawanon ko bohat pasand hai.","اقبال (۱۸۷۷–۱۹۳۸) نے خود شناسی اور بلند حوصلگی پر لکھا، اسی لیے یہ شعر نوجوانوں کو بہت پسند ہے۔"],
+ w:[["جہاں","jahan",["world","duniya / aalam","دنیا / عالم"]],["امتحاں","imtihan",["test / trial","azmaish / parakh","آزمائش / پرکھ"]]]}];
+const POETS=[
+[["Mir Taqi Mir","Mir Taqi Mir","میر تقی میر"],"era_classical",["Master of sorrow and simplicity","Gham aur saadgi ke ustaad","غم اور سادگی کے استاد"]],
+[["Mirza Ghalib","Mirza Ghalib","مرزا غالب"],"era_classical",["Wit, philosophy, longing","Zarafat, falsafa aur tarap","ظرافت، فلسفہ اور تڑپ"]],
+[["Allama Iqbal","Allama Iqbal","علامہ اقبال"],"era_modern",["Poet of self and aspiration","Khudi aur buland hausley ke shayar","خودی اور بلند حوصلوں کے شاعر"]],
+[["Faiz Ahmed Faiz","Faiz Ahmed Faiz","فیض احمد فیض"],"era_modern",["Romance meets revolution","Ishq aur inquilab ka sangam","عشق اور انقلاب کا سنگم"]],
+[["Parveen Shakir","Parveen Shakir","پروین شاکر"],"era_female",["Tender, modern, bold","Narm, jadeed aur be-baak","نرم، جدید اور بے باک"]],
+[["Amrita Pritam","Amrita Pritam","امرتا پریتم"],"era_female",["Punjabi & Urdu-Hindi heart","Punjabi aur Urdu-Hindi ka dil","پنجابی اور اردو ہندی کا دل"]]];
+const KN=[["دل","dil",["heart","qalb / seena","قلب / سینہ"]],["زندگی","zindagi",["life","hayaat / jeevan","حیات / جیون"]],["دوست","dost",["friend","yaar / saathi","یار / ساتھی"]],["خواب","khwab",["dream","sapna / neend ka manzar","سپنا / نیند کا منظر"]],["عشق","ishq",["love","pyaar / mohabbat","پیار / محبت"]],["شکریہ","shukriya",["thanks","shukr guzaari","شکر گزاری"]],["انتظار","intezaar",["waiting","raah takna","راہ تکنا"]],["سکون","sukoon",["peace","chain / aaraam","چین / آرام"]]];
+const JOURNEY=["journey","safar","سفر"];
+const PD=[["mood1",46],["mood2",31],["mood3",23]];
+const CM=[{s:["Ayesha (sample, London): This teaches me to dream big.","Ayesha (namoona, London): Yeh mujhe bade khwab dekhna sikhata hai.","عائشہ (نمونہ، لندن): یہ مجھے بڑے خواب دیکھنا سکھاتی ہے۔"]},{s:["Hamza (sample, Toronto): My grandmother used to recite this 🥹","Hamza (namoona, Toronto): Meri nani yeh sunaya karti thin 🥹","حمزہ (نمونہ، ٹورنٹو): میری نانی یہ سنایا کرتی تھیں 🥹"]}];
+const ST=[[["The First Sip of Chai","Chai ki Pehli Chuski","چائے کی پہلی چسکی"],5,"daily_l"],[["Grandmother's Trunk","Nani ka Sandooq","نانی کا صندوق"],8,"culture"],[["The Last Letter","Aakhri Khat","آخری خط"],6,"romance"],[["Night Traveller","Raat ka Musafir","رات کا مسافر"],10,"mystery"]];
+const TAGS=[['foryou'],['tag_poetry'],['tag_stories'],['learn'],['culture']];
+const HASH=[["#Ghalib","#Ghalib","#غالب"],["#Mir","#Mir","#میر"],["#Iqbal","#Iqbal","#اقبال"],["#Ishq","#Ishq","#عشق"],["#Sukoon","#Sukoon","#سکون"],["#Intezaar","#Intezaar","#انتظار"],["#Khwab","#Khwab","#خواب"]];
+const MOODS=[["m_rom",["Ghalib & Faiz","Ghalib aur Faiz","غالب اور فیض"]],["m_ref",["Mir & Jaun Elia","Mir aur Jaun Elia","میر اور جون ایلیا"]],["m_ins",["Iqbal","Iqbal","اقبال"]]];
+const BG=['#6B1F3A','#3d1d5c','#1f3a4d'];
+const ARS=['ar1','ar2','ar3','ar4'],BADGES=['b1','b2','b3','b4'],KINDS=['explain','translate','teach','quiz','correct'];
+
+/* ---------- state ---------- */
+/* ONE state object. S.following holds poet keys (their English names) and is the only source of truth for the Poets buttons AND the Profile list. */
+const S=Object.assign({xp:2450,streak:12,saved:[],following:[]},(()=>{try{const o=JSON.parse(ls.g('u')||'{}');return o&&typeof o=='object'?o:{}}catch(e){return{}}})());
+const save=()=>ls.s('u',JSON.stringify(S));
+delete S.level;delete S.lvl; /* the Level system is gone: also clean it out of older saved data */
+if(!Array.isArray(S.saved))S.saved=[];
+S.following=(Array.isArray(S.following)?S.following:[]).filter((k,i,a)=>POETS.some(x=>x[0][0]===k)&&a.indexOf(k)===i);
+save();
+let cur=0,page='welcome',wSeen=false,pollVoted=false,QV='',CV='';
+const CH=[]; /* tutor chat log: {kind|q, cur}; replies are regenerated in the current language */
+const TS={ti:'',tf:'ur',tt:'en',res:null};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let toastTimer;
+const toastRaw=m=>{const e=$('#toast');e.textContent=m;e.style.opacity=1;clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.style.opacity=0,1800)};
+const toast=(k,v)=>toastRaw(t(k,v));
+
+/* ---------- shared renderers ---------- */
+function poemText(p){return L=='roman'?`<div class=ro>${p.ro}</div>`:`<div class=ur>${p.ur}</div>`}
+function triple(p,hero){const st=hero?'opacity:.8':'color:var(--mut)',sub=`<div style="${st}">${pk(p.tr)}</div>`;
+ return L=='ur'?`<div class=ur style="font-size:24px;line-height:2.2">${p.ur}</div>${sub}`:L=='roman'?`<div class=ro style="font-size:20px;line-height:1.8">${p.ro}</div>${sub}`:`<div class=ur style="font-size:24px;line-height:2.2">${p.ur}</div><div class=ro>${p.ro}</div>${sub}`}
+function bar(p){return `<button class=btn onclick="speak(P[${p}].ur)">${t('listen')}</button><button class=btn onclick="speak(P[${p}].ur,.5)">${t('slow')}</button><button class="btn alt${recOn()?' rec':''}" onclick="recToggle()">${recOn()?t('stoprec'):t('record')}</button><button class="btn alt" onclick="stopSpeak()">${t('stop')}</button><button class="btn alt" onclick="sv(${p})">${S.saved.includes(p)?t('saved'):t('save')}</button>${recUrl?`<div><small>${t('yourrec')}</small><br><audio controls src="${recUrl}"></audio></div>`:''}`}
+function sv(i){const had=S.saved.includes(i);had?S.saved=S.saved.filter(x=>x!=i):S.saved.push(i);save();toast(had?'unsaved':'saved');render()}
+function boom(){for(let i=0;i<16;i++){const e=document.createElement('span');e.className='pop';e.textContent=['✨','🌙','🪶','⭐','🔥'][i%5];e.style.left=(20+Math.random()*60)+'vw';e.style.top=(50+Math.random()*30)+'vh';document.body.appendChild(e);setTimeout(()=>e.remove(),1200)}}
+function xp(n){boom();S.xp+=n;save();toastRaw('+'+n+' '+t('xp'))}
+function wt(w,c='tag',e=''){const g=pk(w[2]);return `<span class="${c}" onclick="speak('${w[0]}');${e}" style="cursor:pointer;display:inline-block">${L=='ur'?`<span class=ur>${w[0]}</span> = `:L=='roman'?`${w[1]} = `:`<span class=ur>${w[0]}</span> ${w[1]} = `}<span>${g}</span></span>`}
+function wod(){const m='style="color:var(--mut)"',s=`<small ${m}>${t('wodsent')}</small>`;
+ return L=='ur'?`<span class=ur style="font-size:30px">محبت</span> · ${t('wodmean')}<br>${s}`:L=='roman'?`<b>Muhabbat</b> · ${t('wodmean')}<br>${s}`:`<span class=ur style="font-size:30px">محبت</span> · <b>Muhabbat</b> · ${t('wodmean')}<br>${s}`}
+const pname=p=>pk(p.poet);
+
+/* ---------- pages ---------- */
+const R={
+home(){const p=P[0];return `<h1>${t('hi')}</h1><p style="color:var(--mut)">${t('sub')}</p>
+<div class=stat><div>🔥 ${t('streak')}: ${S.streak}</div><div>⭐ ${S.xp} ${t('xp')}</div></div>
+<h2>${t('daily')}</h2><div class=hero><small>${pname(p)}</small>${triple(p,1)}
+<button class=btn style="background:var(--g);color:#2a1a20" onclick="cur=0;go('reader')">${t('explain')}</button><button class="btn alt" style="color:#fff" onclick="speak(P[0].ur)">${t('listen')}</button></div>
+<h2>${t('wod')}</h2><div class=card>${wod()}<br><button class=btn onclick="speak('محبت')">${t('listen')}</button><button class="btn alt" onclick="xp(10)">+10 ${t('xp')}</button></div>
+<h2>${t('foryou')}</h2><div class=grid>${P.map(q=>`<div class=card onclick="cur=${q.id};go('reader')" style="cursor:pointer"><span class=tag>${pk(q.emo)}</span><br><b>${pname(q)}</b>${poemText(q)}</div>`).join('')}</div>
+<h2>${t('around')}</h2><div class=grid>${ARS.map(x=>`<div class=card>${t(x)}</div>`).join('')}</div>
+<h2>🔥 ${t('trend')}</h2><div class=row>${HASH.map(x=>`<div class=pill onclick="toastRaw('${pk(x)}')">${pk(x)}</div>`).join('')}</div>
+<h2>🎞 ${t('reels')}</h2><div class=row>${P.map((q,i)=>`<div class=reel style="background:linear-gradient(160deg,${BG[i]},#150a14)"><div class=${L=='roman'?'ro':'ur'} style="font-size:21px;line-height:${L=='roman'?1.6:2.2}">${L=='roman'?q.ro:q.ur}</div><div><small>${pname(q)}</small><br><button class=ic onclick="speak(P[${i}].ur)">▶</button><button class=ic onclick="this.textContent='❤️';xp(2)">🤍</button><button class=ic onclick="cur=${i};go('reader')">💡</button></div></div>`).join('')}</div>
+<h2>🗳 ${t('poll')}</h2><div class=card id=poll>${pollH()}</div>
+<h2>🏁 ${t('weekly')}</h2><div class=card><b>${t('weekly_t')}</b><span class=prog style="display:block"><i style="display:block;width:60%"></i></span><small style="color:var(--mut)">${t('reward')}</small><br><button class=btn onclick="go('discover')">${t('cont')}</button></div>
+<h2>📖 ${t('stories')}</h2><div class=row>${ST.map(s=>`<div class=story><b>${pk(s[0])}</b><br><small style="color:var(--mut)">${t('min',{n:s[1]})} · ${t(s[2])}</small><br><button class="btn alt" onclick="toast('story_soon')">${t('read')}</button></div>`).join('')}</div>
+<h2>💬 ${t('known')}</h2><div class=row>${KN.map(k=>wt(k,'pill','xp(1)')).join('')}</div>
+<h2>👥 ${t('community')}</h2><div class=card><b>${t('commq')}</b><div style="font-size:20px">${poemText(P[2])}</div><button class=btn onclick="go('community')">${t('join')}</button></div>
+<div class=hero style="margin-top:28px;text-align:center"><b>🔥 ${t('comeback',{n:S.streak})}</b></div>`},
+discover(){return `<h1>${t('discover')}</h1><div>${TAGS.map(x=>`<span class=tag>${t(x[0])}</span>`).join('')}</div><h2>${t('disc_h')}</h2><div class=grid>${P.map(q=>`<div class=card onclick="cur=${q.id};go('reader')" style="cursor:pointer">${poemText(q)}<small>${pname(q)}</small></div>`).join('')}</div><h2>${t('disc_w')}</h2><div class=card>${t('disc_list')}</div>`},
+reader(){const p=P[cur];return `<h1>${L=='en'?pname(p)+' <span class=ur style="font-size:22px">'+p.poet[2]+'</span>':pname(p)}</h1>
+<div class=card style="padding:26px">${triple(p)}${bar(cur)}<button class=btn onclick="share(${cur})">${t('share')}</button></div>
+<h2>${t('explain')}</h2><div class=card><b>${t('simple')}:</b> ${pk(p.simple)}<br><br><b>${t('emo')}:</b> <span class=tag>${pk(p.emo)}</span><br><br><b>${t('ctx')}:</b> ${pk(p.ctx)}<h3>${t('words')}</h3>${p.w.map(w=>wt(w)).join('')}</div>
+<button class=btn onclick="go('learn')">${t('practice')}</button>`},
+learn(){const p=P[cur],w=p.w[0],opts=[{g:w[2],ok:1},{g:KN[2][2]},{g:JOURNEY}].sort(()=>.5-Math.random());
+ return `<h1>${t('quiz')}</h1><div class=card><p>${t('quizq')}</p>${L=='roman'?`<div class=ro style="font-size:30px;text-align:center">${w[1]}</div>`:`<div class=ur style="font-size:34px;text-align:center">${w[0]}</div>`}${L=='en'?`<p style="text-align:center">${w[1]}</p>`:''}${opts.map(o=>`<button class=opt onclick="ans(this,${o.ok?'true':'false'})">${pk(o.g)}</button>`).join('')}</div><h2>${t('match')}</h2><div class=card>${lmatch()}</div>`},
+poets(){return `<h1>${t('poets')}</h1><div class=grid>${POETS.map((x,i)=>`<div class=card><div style="font-size:40px">🪶</div><b>${pk(x[0])}</b>${L=='en'?`<div class=ur>${x[0][2]}</div>`:''}<span class=tag>${t(x[1])}</span><p style="color:var(--mut)">${pk(x[2])}</p>${followBtn(i)}</div>`).join('')}</div>`},
+tutor(){return `<h1>${t('tutorh')}</h1><div class=card id=chat>${chatHTML()}</div><p>${KINDS.map(k=>`<button class="btn alt" onclick="ask('${k}')">${t('b_'+k)}</button>`).join('')}</p><input id=q class=opt value="${esc(QV)}" placeholder="${esc(t('tut_ph'))}" oninput="QV=this.value" onkeydown="if(event.key=='Enter')askText()">${trUI()}`},
+profile(){const nm=t('uname'),fl=S.following.map(k=>POETS.findIndex(x=>x[0][0]===k)).filter(i=>i>=0);
+ return `<div class=pf><div class=av aria-hidden=true>${esc([...nm][0])}</div><div><h1>${esc(nm)}</h1><small style="color:var(--mut)">ALFAZ · الفاظ</small></div></div>
+<div class=ps><div><small>${t('streak')}</small><b>🔥 ${S.streak}</b><small>${t('days')}</small></div><div><small>${t('xp')}</small><b>⭐ ${S.xp}</b></div><div><small>${t('savedh')}</small><b>${S.saved.length}</b></div><div><small>${t('folh')}</small><b>${fl.length}</b></div></div>
+<h2>${t('savedh')}</h2><div class=grid>${S.saved.map(i=>`<div class=card onclick="cur=${i};go('reader')" style="cursor:pointer">${poemText(P[i])}<small style="color:var(--mut)">${pname(P[i])}</small></div>`).join('')||`<p style="color:var(--mut)">${t('nothing')}</p>`}</div>
+<h2>${t('folh')}</h2><div class=grid id=following>${fl.map(i=>{const x=POETS[i];return `<div class="card fl"><div class=ic2>🪶</div><div class=nm><b>${pk(x[0])}</b>${L=='en'?` <span class=ur style="font-size:14px;color:var(--mut)">${x[0][2]}</span>`:''}<br><span class=tag>${t(x[1])}</span></div>${followBtn(i)}</div>`}).join('')||`<div><p style="color:var(--mut)">${t('nofollow')}</p><button class=btn onclick="go('poets')">${t('poets')}</button></div>`}</div>
+<h2>${t('badges')}</h2><div>${BADGES.map(x=>`<span class=tag>${t(x)}</span>`).join('')}</div>`},
+community(){return `<h1>${t('community')}</h1><div class=card><b>${t('commq')}</b><div style="font-size:22px">${poemText(P[2])}</div><div id=cm>${CM.map(c=>`<div class="bubble bot">${c.s?pk(c.s):esc(t('you')+': '+c.me)}</div>`).join('')}</div><input id=ci class=opt value="${esc(CV)}" placeholder="${esc(t('writeop'))}" oninput="CV=this.value" onkeydown="if(event.key=='Enter')postC()"><button class=btn onclick="postC()">${t('post')}</button></div>`}};
+function postC(){const v=(CV||'').trim();if(!v)return;CM.push({me:v});CV='';xp(5);render()}
+/* ---------- Follow: add/remove in S.following -> save -> re-render (Poets and Profile both read S.following) ---------- */
+const pkey=i=>POETS[i][0][0],isF=i=>S.following.includes(pkey(i));
+function followBtn(i){const f=isF(i);return `<button class="btn${f?' fo':''}" aria-pressed="${f}" onclick="toggleFollow(${i})">${f?t('fbtn'):t('follow')}</button>`}
+function toggleFollow(i){const k=pkey(i),had=S.following.includes(k);S.following=had?S.following.filter(x=>x!==k):[...S.following,k];save();toast(had?'unfollowed':'following',{n:pk(POETS[i][0])});render()}
+function lmatch(){return `<p>${t('whichmood')}</p>${MOODS.map((x,i)=>`<button class=opt onclick="pairT(${i})">${t(x[0])}</button>`).join('')}`}
+function pairT(i){toastRaw(t('youmaylove')+' '+pk(MOODS[i][1]))}
+function ans(b,ok){b.classList.add(ok?'ok':'no');if(ok)xp(50)}
+function pollH(){return pollVoted?`<b>${t('results')}</b>`+PD.map(x=>`<p>${t(x[0])} · ${x[1]}%<span class=prog style="display:block"><i style="display:block;width:${x[1]}%"></i></span></p>`).join(''):`<b>${t('pollq')}</b>`+PD.map(x=>`<button class=opt onclick="vote()">${t(x[0])}</button>`).join('')}
+function vote(){pollVoted=true;$('#poll').innerHTML=pollH();xp(5)}
+
+/* ---------- AI Ustaad: the language is passed explicitly (ustaad(entry, lang)) ---------- */
+const wp=(w,l)=>l=='ur'?`${w[0]} = ${pk(w[2],l)}`:l=='roman'?`${w[1]} = ${pk(w[2],l)}`:`${w[0]} (${w[1]}) = ${pk(w[2],l)}`;
+const LEX=[];
+[["محبت","muhabbat",["love","pyaar / chaahat","پیار / چاہت"]],["ہزاروں","hazaaron",["thousands","be-shumaar","بے شمار"]],["ستارے","sitaron",["stars","taare","تارے"]],["آگے","aage",["ahead","saamne / agle maqaam par","سامنے / اگلے مقام پر"]],["ہر","har",["every","tamaam / har ek","تمام / ہر ایک"]],["کہاں","kahan",["where","kis jagah","کس جگہ"]],["دیکھ","dekh",["look","nazar daalo","نظر ڈالو"]],["ابھی","abhi",["still","ab tak","اب تک"]],["نہیں","nahin",["not","nahin","نہیں"],1],["اور","aur",["and","aur","اور"],1],["بھی","bhi",["also","bhi","بھی"],1],["ہے","hai",["is","hai","ہے"],1],["ہیں","hain",["are","hain","ہیں"],1],["کیا","kya",["what","kya","کیا"],1],...KN,...P.flatMap(p=>p.w)].forEach(w=>w[2][0].split('/').forEach(g=>LEX.push({ur:w[0],ro:w[1],en:g.trim(),g:w[2],s:w[3]})));
+const norm=s=>s.toLowerCase().replace(/[.,;:!?'"“”،۔؟]/g,'').replace(/\s+/g,' ').trim();
+function ustaad(e,l){const T_=(k,v)=>tt(k,l,v);
+ if(e.kind){const p=P[e.cur];switch(e.kind){
+  case'explain':return pk(p.simple,l);
+  case'translate':return pk(p.tr,l);
+  case'teach':return p.w.map(w=>wp(w,l)).join('; ');
+  case'quiz':{const w=p.w[0];return T_('quiz_q',{w:l=='ur'?w[0]:w[1]})+'\n'+T_('quiz_a',{m:pk(w[2],l)})}
+  default:return T_('correct_msg')}}
+ const n=norm(e.q),pad=' '+n+' ',toks=n.split(' ');
+ /* poet */
+ const po=POETS.find(x=>toks.some(k=>(k.length>2&&x[0][0].toLowerCase().split(' ').includes(k))||(k.length>1&&x[0][2].split(' ').includes(k))));
+ if(po){const pm=P.find(p=>p.poet[0]==po[0][0]);return T_('poet_a',{n:pk(po[0],l),e:T_(po[1]),b:pk(po[2],l)})+(pm?'\n'+pk(pm.simple,l):'')}
+ /* word */
+ const wd=LEX.find(x=>!x.s&&[x.ro,x.ur,...x.g.flatMap(g=>g.split('/'))].map(s=>s.trim().toLowerCase()).some(k=>k&&pad.includes(' '+k+' ')));
+ if(wd)return wp([wd.ur,wd.ro,wd.g],l);
+ /* verse */
+ const vs=P.find(p=>{const vt=(p.ro.toLowerCase()+' '+p.ur).replace(/[,]/g,'').split(' ');return toks.filter(k=>k.length>2&&vt.includes(k)).length>=2});
+ if(vs)return pk(vs.poet,l)+': '+pk(vs.simple,l);
+ return T_('fb')}
+function chatHTML(){return `<div class="bubble bot">${esc(t('greet'))}</div>`+CH.map(e=>`<div class="bubble me">${esc(e.kind?t('b_'+e.kind):e.q)}</div><div class="bubble bot">${esc(ustaad(e,L)).replace(/\n/g,'<br>')}</div>`).join('')}
+function ask(kind){CH.push({kind,cur});const c=$('#chat');if(c)c.innerHTML=chatHTML()}
+function askText(){const q=(QV||'').trim();if(!q)return;CH.push({q,cur});QV='';const c=$('#chat');if(c)c.innerHTML=chatHTML();const i=$('#q');if(i)i.value=''}
+
+/* ---------- translator ---------- */
+const TRC=[...P.map(p=>({ur:p.ur,ro:p.ro,en:p.tr[0]})),{ur:'محبت ایک خوبصورت احساس ہے',ro:'mohabbat aik khoobsurat ehsaas hai',en:'love is a beautiful feeling'}];
+function trLocal(q,f,to){const n=norm(q),c=TRC.find(c=>norm(c[f])==n);if(c)return{m:'exact',t:c[to]};return{m:'words',t:n.split(' ').map(w=>{const e=LEX.find(e=>e[f].toLowerCase()==w);return e?e[to]:'['+w+']'}).join(' ')}}
+async function trOnline(q,f,to){if(!navigator.onLine||f=='ro'||to=='ro')return null;const c=new AbortController(),tm=setTimeout(()=>c.abort(),6000);try{const r=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(q)+'&langpair='+(f=='ur'?'ur|en':'en|ur'),{signal:c.signal}),j=await r.json(),x=j.responseData&&j.responseData.translatedText;return x&&+j.responseStatus==200&&!/MYMEMORY WARNING/i.test(x)?x:null}catch(e){return null}finally{clearTimeout(tm)}}
+function trOut(){const r=TS.res;if(!r)return '';if(r.k=='msg')return esc(t(r.key));return `<p><b>${esc(r.text)}</b></p><small>${esc(t(r.key))}</small>`}
+function trUI(){const o=d=>[['ur','L_ur'],['ro','L_ro'],['en','L_en']].map(a=>`<option value=${a[0]}${a[0]==d?' selected':''}>${t(a[1])}</option>`).join('');
+ return `<h2>${t('trh')}</h2><div class=card><div><label>${t('from')}</label> <select id=tf class=opt onchange="TS.tf=this.value">${o(TS.tf)}</select> <button class="btn alt" onclick="trSwap()" aria-label="${esc(t('swap'))}" title="${esc(t('swap'))}">⇄</button> <label>${t('to')}</label> <select id=tt class=opt onchange="TS.tt=this.value">${o(TS.tt)}</select></div><textarea id=ti class=opt dir=auto placeholder="${esc(t('trph'))}" oninput="TS.ti=this.value">${esc(TS.ti)}</textarea><button class=btn onclick="doTr()">${t('b_translate')}</button><div id=to class=out>${trOut()}</div></div>`}
+function trSwap(){const v=TS.tf;TS.tf=TS.tt;TS.tt=v;$('#tf').value=TS.tf;$('#tt').value=TS.tt}
+async function doTr(){const q=($('#ti').value||'').trim(),f=$('#tf').value,to=$('#tt').value;TS.ti=$('#ti').value;TS.tf=f;TS.tt=to;const show=()=>{const o=$('#to');if(o&&page=='tutor')o.innerHTML=trOut()};
+ if(!q){TS.res={k:'msg',key:'tr_empty'};show();return}if(f==to){TS.res={k:'msg',key:'tr_same'};show();return}
+ const r=trLocal(q,f,to);if(r.m=='exact'){TS.res={k:'res',text:r.t,key:'tr_exact'};show();return}
+ TS.res={k:'msg',key:'tr_busy'};show();const on=await trOnline(q,f,to);TS.res=on?{k:'res',text:on,key:'tr_online'}:{k:'res',text:r.t,key:'tr_words'};show()}
+
+/* ---------- share card ---------- */
+function share(i){const c=document.createElement('canvas');c.width=1080;c.height=1080;const g=c.getContext('2d'),p=P[i];const gr=g.createLinearGradient(0,0,1080,1080);gr.addColorStop(0,'#6B1F3A');gr.addColorStop(1,'#2d0a1a');g.fillStyle=gr;g.fillRect(0,0,1080,1080);g.fillStyle='#C2A24D';g.textAlign='center';g.font='36px '+(L=='ur'?"'Noto Nastaliq Urdu',":'')+'serif';g.fillText('— '+pname(p),540,880);g.fillStyle='#fff';g.font='54px '+(L=='ur'?"'Noto Nastaliq Urdu',":'')+'serif';g.direction=L=='ur'?'rtl':'ltr';const w=(L=='ur'?p.ur:L=='roman'?p.ro:p.tr[0]).split(' ');let ln='',y=380;w.forEach((x,k)=>{ln+=x+' ';if((k+1)%5==0){g.fillText(ln,540,y);ln='';y+=90}});g.fillText(ln,540,y);const a=document.createElement('a');a.href=c.toDataURL();a.download='urdu-card.png';a.click();toast('t_card')}
+
+/* ---------- Listen (Web Speech API) ----------
+   Voice selection: the best installed Urdu voice (ur-PK first, "Natural/Online" neural voices preferred, "compact"/espeak avoided).
+   Roman Urdu mode reads the Roman text with an Indian-English/Hindi voice; an Urdu voice is never fed Latin text.
+   Poems are read in chunks (lines / clauses) with pauses; a token (spkId) guarantees one reading at a time and instant Stop. */
+let voices=[],spkId=0,spkTimer=null,curU=null;
+const loadV=()=>{try{voices=speechSynthesis.getVoices()||[]}catch(e){}};try{loadV();speechSynthesis.addEventListener('voiceschanged',loadV)}catch(e){}
+const vl=v=>String(v.lang||'').replace('_','-').toLowerCase();
+const vNat=v=>/natural|neural|online|enhanced|premium|wavenet/i.test(v.name)?30:0;
+const vBad=v=>/compact|espeak|robot/i.test(v.name)?60:0;
+function pickUrdu(){const c=voices.filter(v=>/^ur(-|$)/.test(vl(v))||/urdu/i.test(v.name));
+ const sc=v=>(vl(v)=='ur-pk'?100:vl(v)=='ur-in'?60:40)+vNat(v)+(/google/i.test(v.name)?10:0)-vBad(v);
+ return c.sort((a,b)=>sc(b)-sc(a))[0]||null}
+function pickLatin(){const c=voices.filter(v=>/^(en|hi)(-|$)/.test(vl(v)));
+ const sc=v=>(vl(v)=='en-in'?100:vl(v)=='hi-in'?80:vl(v)=='en-gb'?50:vl(v)=='en-us'?40:30)+vNat(v)-vBad(v);
+ return c.sort((a,b)=>sc(b)-sc(a))[0]||null}
+function ensureVoices(){loadV();if(voices.length)return Promise.resolve();
+ return new Promise(res=>{let d=0;const f=()=>{if(d)return;d=1;try{speechSynthesis.removeEventListener('voiceschanged',f)}catch(e){}loadV();res()};try{speechSynthesis.addEventListener('voiceschanged',f)}catch(e){}setTimeout(f,900)})}
+/* split into lines/clauses; the text itself is never changed (only Urdu punctuation is mapped to Latin marks for the speech engine) */
+function spkChunks(txt){const m=String(txt).match(/[^،,;؛۔.!?؟\n]+[،,;؛۔.!?؟\n]*/g)||[];
+ return m.map(x=>{const tail=(x.match(/[،,;؛۔.!?؟\n]*$/)||[''])[0];
+  return{t:x.trim().replace(/۔/g,'.').replace(/،/g,',').replace(/؟/g,'?').replace(/؛/g,';'),p:/[۔.!?؟\n]/.test(tail)?900:tail?450:0}}).filter(c=>/[\p{L}\p{N}]/u.test(c.t))}
+function stopSpeak(){spkId++;clearTimeout(spkTimer);curU=null;try{speechSynthesis.cancel()}catch(e){}}
+function speak(txt,rate){if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance=='undefined'){toast('t_speech_unsup');return}
+ stopSpeak();const id=++spkId;
+ ensureVoices().then(()=>{if(id!==spkId)return;
+  const pm=P.find(p=>p.ur==txt),hit=pm||LEX.find(e=>e.ur==txt),uv=pickUrdu(),lv=pickLatin();let text=txt,v=null,lang='ur-PK';
+  if(!voices.length){if(L=='roman'&&hit){text=hit.ro;lang='en-IN'}}   /* engine exposes no voice list: let it choose by language */
+  else if(L=='roman'&&hit&&lv){text=hit.ro;v=lv}
+  else if(uv)v=uv;
+  else if(hit&&lv){text=hit.ro;v=lv;toast('t_novoice')}
+  else{toast('t_novoice2');return}
+  if(v)lang=v.lang;
+  const ch=spkChunks(text);if(!ch.length)return;const r=rate||(pm?0.85:0.9);
+  const next=i=>{if(id!==spkId||i>=ch.length)return;const u=new SpeechSynthesisUtterance(ch[i].t);curU=u;if(v)u.voice=v;u.lang=lang;u.rate=r;u.pitch=1;u.volume=1;
+   u.onend=()=>{if(id!==spkId)return;spkTimer=setTimeout(()=>next(i+1),ch[i].p)};
+   u.onerror=e=>{if(id!==spkId)return;if(e&&/canceled|interrupted/.test(e.error||''))return;spkId++;toast('t_speech_unsup')};
+   try{speechSynthesis.speak(u)}catch(e){spkId++;toast('t_speech_unsup')}};
+  try{speechSynthesis.cancel();speechSynthesis.resume()}catch(e){}
+  spkTimer=setTimeout(()=>next(0),80)})}
+
+/* ---------- Record (MediaRecorder) ---------- */
+let mr=null,chunks=[],mstream=null,discard=false,recUrl=null;const recOn=()=>!!mr&&mr.state=='recording';
+async function recToggle(){if(recOn()){mr.stop();return}
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof MediaRecorder=='undefined'){toast('t_rec_unsup');return}
+ try{mstream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){toast(e&&/NotFound|DevicesNotFound/.test(e.name)?'t_mic_none':'t_mic_denied');return}
+ const mt=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'].find(m=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m));
+ try{mr=new MediaRecorder(mstream,mt?{mimeType:mt}:undefined)}catch(e){mstream.getTracks().forEach(k=>k.stop());mr=null;toast('t_rec_unsup');return}
+ chunks=[];discard=false;mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+ mr.onstop=()=>{mstream.getTracks().forEach(k=>k.stop());if(!discard&&chunks.length){if(recUrl)URL.revokeObjectURL(recUrl);recUrl=URL.createObjectURL(new Blob(chunks,{type:(mr&&mr.mimeType)||mt||'audio/webm'}));toast('t_rec_saved')}mr=null;render()};
+ mr.start();render();toast('t_rec_start')}
+function stopRec(d){if(recOn()){discard=d;mr.stop()}}
+
+/* ---------- navigation, language switcher, render ---------- */
+const NAV=['home','discover','learn','poets','community','tutor','profile'];
+function darkT(){const on=document.documentElement.classList.toggle('dark');ls.s('d',on?'1':'0')}
+function setLang(l){if(!['en','roman','ur'].includes(l))return;L=l;ls.s('language',l);render()} /* the ONLY place the language changes */
+function go(p){stopRec(true);stopSpeak();page=p;render(1);scrollTo(0,0)}
+function renderNav(){$('#nav').innerHTML=`<span class="logo" onclick="go('home')">ALFAZ <small class=ur style="font-size:13px">الفاظ</small></span>`+NAV.map(k=>`<a role=button tabindex=0 class="${k==page?'on':''}" onclick="go('${k}')" onkeydown="if(event.key=='Enter')go('${k}')">${t(k)}</a>`).join('')+`<div class="seg" id="lang">${LANGS.map(x=>`<button ${x[0]=='ur'?'lang=ur ':''}class="${x[0]==L?'on':''}" onclick="setLang('${x[0]}')">${x[1]}</button>`).join('')}</div><button class="btn alt" id="dk" onclick="darkT()" aria-label="${esc(t('darkmode'))}" title="${esc(t('darkmode'))}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" style="vertical-align:middle" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg></button>`}
+/* ---------- Welcome page: same global L / setLang() / darkT() as the rest of the app ---------- */
+const WIC={
+ tag_poetry:'<path d="M20 4c-7 0-12 4-14 11l-2 5 5-2c7-2 11-8 11-14z"/><path d="M9 15 15 9"/>',
+ learn:'<path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6v14"/>',
+ tutor:'<path d="M4 5h16v11H9l-5 4z"/><path d="M12 8.2l.9 1.9 2.1.3-1.5 1.5.4 2.1-1.9-1-1.9 1 .4-2.1L9 10.4l2.1-.3z"/>',
+ community:'<circle cx="9" cy="8" r="3"/><path d="M3 19c0-3 3-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c3 0 5 2 5 5"/>',
+ culture:'<path d="M20 14A8 8 0 1 1 10 4a6.5 6.5 0 0 0 10 10z"/>'};
+const WFEAT=[['tag_poetry','w_d1'],['learn','w_d2'],['tutor','w_d3'],['community','w_d4'],['culture','w_d5']];
+function startApp(){go('home')}
+function welcomeHTML(){const p=P[2],first=!wSeen;wSeen=true;
+ const verse=L=='ur'?`<div class="ur wl-v">${p.ur}</div>`:L=='roman'?`<div class="ro wl-v">${p.ro}</div><div class=wl-vt>${pk(p.tr)}</div>`:`<div class="ur wl-v">${p.ur}</div><div class=wl-vt>${pk(p.tr)}</div>`;
+ const lg=[['en','English'],['roman','Roman Urdu'],['ur','اردو']];
+ return `<div class="wl-inner"><div class=wl-top><button class=wl-dk onclick="darkT()" aria-label="${esc(t('darkmode'))}" title="${esc(t('darkmode'))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg></button></div>
+<div class=wl-main>
+<div class=wl-frame><svg class=wl-arch viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden=true><path stroke-width="1.6" d="M.8 100V42C.8 24 22 14 50 .8 78 14 99.2 24 99.2 42V100"/><path stroke-width="1" opacity=".55" d="M5 100V44C5 28 26 19 50 6 74 19 95 28 95 44V100"/></svg>
+<h1 class=wl-ur>الفاظ</h1><div class="wl-en wl-rest">ALFAZ</div><p class="wl-what wl-rest">${t('w_what')}</p>
+<div class="wl-orn wl-rest" aria-hidden=true><i></i><b></b><i></i></div><p class="wl-tag wl-rest">${t('w_tag')}</p></div>
+<div class="wl-act wl-rest"><div class=seg role=group aria-label="${esc(t('w_pick'))}">${lg.map(x=>`<button ${x[0]=='ur'?'lang=ur ':''}class="${x[0]==L?'on':''}" aria-pressed="${x[0]==L}" onclick="setLang('${x[0]}')">${x[1]}</button>`).join('')}</div>
+<button class=wl-cta onclick="startApp()">${t('w_start')}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden=true><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+<div class="wl-epi wl-rest"><div class=wl-orn aria-hidden=true><i></i><b></b><i></i></div>${verse}<div class=wl-by>${pname(p)}</div></div>
+<div class="wl-feat wl-rest">${WFEAT.map(f=>`<div class=wl-f><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden=true>${WIC[f[0]]}</svg><h3>${t(f[0])}</h3><p>${t(f[1])}</p></div>`).join('')}</div>
+<div class="wl-foot wl-rest">${t('w_note')}</div></div></div>`}
+function render(e){const H=document.documentElement;H.lang=L=='ur'?'ur':L=='roman'?'ur-Latn':'en';H.dir=L=='ur'?'rtl':'ltr';document.body.classList.toggle('rtl',L=='ur');
+ const w=$('#wl'),nv=$('#nav'),m=$('#m'),onW=page=='welcome';
+ w.classList.toggle('hide',!onW);nv.classList.toggle('hide',onW);m.classList.toggle('hide',onW);
+ if(onW){const first=!wSeen;w.classList.toggle('first',first);w.innerHTML=welcomeHTML();return}
+ renderNav();m.classList.toggle('enter',!!e);m.innerHTML=R[page]()+`<p id="ver" style="text-align:center;color:var(--mut);font-size:12px;margin-top:40px">v6 · ${L}</p>`}
+render();
+</script></body></html>
